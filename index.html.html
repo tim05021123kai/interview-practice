@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面試練習本｜元智機械系申請入學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #888;
+    --border: #e4e4e0;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 28px 24px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .header-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+  }
+  .save-btn {
+    background: #fff;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .save-btn:hover { opacity: 0.85; }
+  .save-btn:active { transform: scale(0.96); }
+
+  /* Progress */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: #333;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: #f0c040;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: #aaa;
+    white-space: nowrap;
+  }
+
+  /* ── Topic nav ── */
+  .topic-nav {
+    max-width: 700px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .topic-pill {
+    padding: 6px 13px;
+    border-radius: 99px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #555;
+  }
+  .topic-pill:hover { border-color: #aaa; color: #1a1a1a; }
+  .topic-pill.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+  .topic-badge {
+    background: #f0c040;
+    color: #1a1a1a;
+    border-radius: 99px;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .topic-pill.active .topic-badge {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  /* ── Main content ── */
+  .main {
+    max-width: 700px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+
+  /* Topic section */
+  .topic-section { display: none; }
+  .topic-section.visible { display: block; }
+
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .topic-emoji { font-size: 24px; }
+  .topic-name {
+    font-size: 17px;
+    font-weight: 900;
+  }
+  .topic-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* Question card */
+  .q-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:focus-within {
+    border-color: #1a1a1a;
+  }
+  .q-top {
+    padding: 16px 18px 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .q-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-num.done {
+    background: #4a7c59;
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #1a1a1a;
+  }
+  .q-textarea {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 14px 18px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #1a1a1a;
+    background: #fafaf8;
+    resize: vertical;
+    min-height: 110px;
+    outline: none;
+  }
+  .q-textarea::placeholder { color: #bbb; }
+  .q-footer {
+    padding: 8px 18px 12px;
+    background: #fafaf8;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .char-count { font-size: 11px; color: var(--muted); }
+  .char-enough { color: #4a7c59; font-weight: 600; }
+
+  /* Hint box */
+  .hint-box {
+    background: #fffbea;
+    border: 1.5px solid #f0c040;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #7a6010;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 8px;
+  }
+  .hint-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Saved toast ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── Print / export styles ── */
+  @media print {
+    .header, .topic-nav, .hint-box, .save-btn, .q-footer { display: none !important; }
+    body { background: white; }
+    .topic-section { display: block !important; margin-bottom: 32px; }
+    .q-textarea { background: white; border: 1px solid #ccc; min-height: 80px; }
+    .q-card { break-inside: avoid; margin-bottom: 12px; }
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .topic-section.visible { animation: fadeSlide 0.25s ease; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="header-title">🎓 面試練習本</div>
+        <div class="header-sub">元智機械工程學系・115學年度申請入學</div>
+      </div>
+      <button class="save-btn" onclick="saveAnswers()">
+        💾 儲存答案
+      </button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">0 / 15 完成</div>
+    </div>
+  </div>
+</div>
+
+<!-- Topic nav -->
+<div class="topic-nav" id="topicNav"></div>
+
+<!-- Main -->
+<div class="main" id="mainContent"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ 答案已儲存到電腦</div>
+
+<script>
+const TOPICS = [
+  {
+    id: 't1', emoji: '📈', name: '學習歷程與成績反思',
+    hint: '這一題教授在看的是：你有沒有自我覺察、會不會把失敗怪給環境。關鍵是要讓他相信「你跌過，但你知道怎麼拉回來」。',
+    questions: [
+      '你高中成績有起伏，請說說這段過程發生了什麼事，以及你怎麼面對它？',
+      '你是怎麼在高三把成績拉回來的？你做了哪些具體調整？',
+      '這段經歷讓你學到什麼？進大學後你打算怎麼避免類似情況？',
+    ]
+  },
+  {
+    id: 't2', emoji: '🤖', name: 'FRC 機器人競賽經驗',
+    hint: '這一題教授要聽的是你「真正做了什麼」，不是比賽很好玩。記得說具體的工作內容和你解決過的問題，不要講得太泛。',
+    questions: [
+      '在 FRC 裡，你實際負責哪些工作？可以舉一個具體的例子嗎？',
+      '比賽中遇過最大的挑戰是什麼？你們怎麼解決的？',
+      'FRC 的經驗讓你對機械工程有什麼不同的理解？',
+    ]
+  },
+  {
+    id: 't3', emoji: '⚡', name: 'Arduino 與實作專題',
+    hint: '這一題最容易被教授追問細節。「我有參與」不夠，要說「我焊了什麼、碰到什麼問題、怎麼解決的」，越具體越加分。',
+    questions: [
+      'Arduino 專題中你真正動手做了什麼？請說得越具體越好。',
+      '遇到硬體或程式出錯時，你的除錯流程是什麼？',
+      '這個專題讓你印象最深刻的一件事是什麼？為什麼？',
+    ]
+  },
+  {
+    id: 't4', emoji: '🎯', name: '選系動機與跨域經驗',
+    hint: '教授會擔心你其實比較適合資工或電機。你要說清楚：你喜歡的不是單純寫程式，而是機電整合，這才是選機械的理由。',
+    questions: [
+      '你有機器人、Arduino、也有醫療 AI 的經驗，為什麼最後選擇念機械系而不是資工或電機？',
+      '你對元智機械系做了哪些功課？讓你覺得最對的地方是什麼？',
+      '你的跨域背景，進機械系之後可以怎麼發揮？',
+    ]
+  },
+  {
+    id: 't5', emoji: '🌱', name: '未來規劃與自我認識',
+    hint: '不用講得很遠大，先落地再抬頭。說清楚你知道自己哪裡不足、打算怎麼補、未來方向大概是哪裡，這樣就夠了。',
+    questions: [
+      '你覺得自己進機械系後最需要補強的是什麼？你打算怎麼補？',
+      '你未來想成為什麼樣的工程師？這個目標是怎麼形成的？',
+      '你覺得你身上哪一個特質，最能讓你在機械系撐下去、走得遠？',
+    ]
+  },
+];
+
+// Build UI
+const navEl = document.getElementById('topicNav');
+const mainEl = document.getElementById('mainContent');
+let currentTopic = 't1';
+
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem('interview_answers') || '{}'); }
+  catch { return {}; }
+}
+
+function countDone(saved) {
+  return Object.values(saved).filter(v => v && v.trim().length >= 15).length;
+}
+
+function updateProgress() {
+  const saved = loadSaved();
+  const done = countDone(saved);
+  document.getElementById('progressFill').style.width = (done / 15 * 100) + '%';
+  document.getElementById('progressLabel').textContent = done + ' / 15 完成';
+
+  // Update nav badges
+  TOPICS.forEach(t => {
+    const pill = document.getElementById('pill_' + t.id);
+    if (!pill) return;
+    const topicDone = t.questions.filter((_, i) => {
+      const val = saved[t.id + '_' + i];
+      return val && val.trim().length >= 15;
+    }).length;
+    const badge = pill.querySelector('.topic-badge');
+    if (topicDone > 0) {
+      badge.textContent = topicDone + '/3';
+      badge.style.display = '';
+    } else {
+      badge.style.display = 'none';
+    }
+    // Update q-num circles
+    t.questions.forEach((_, i) => {
+      const num = document.getElementById(`num_${t.id}_${i}`);
+      if (!num) return;
+      const val = saved[t.id + '_' + i];
+      if (val && val.trim().length >= 15) num.classList.add('done');
+      else num.classList.remove('done');
+    });
+  });
+}
+
+function switchTopic(id) {
+  currentTopic = id;
+  document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('section_' + id)?.classList.add('visible');
+  document.getElementById('pill_' + id)?.classList.add('active');
+}
+
+// Build nav + sections
+TOPICS.forEach(t => {
+  // Pill
+  const pill = document.createElement('button');
+  pill.className = 'topic-pill' + (t.id === 't1' ? ' active' : '');
+  pill.id = 'pill_' + t.id;
+  pill.innerHTML = `${t.emoji} ${t.name} <span class="topic-badge" style="display:none"></span>`;
+  pill.onclick = () => switchTopic(t.id);
+  navEl.appendChild(pill);
+
+  // Section
+  const section = document.createElement('div');
+  section.className = 'topic-section' + (t.id === 't1' ? ' visible' : '');
+  section.id = 'section_' + t.id;
+
+  const saved = loadSaved();
+
+  section.innerHTML = `
+    <div class="topic-header">
+      <div class="topic-emoji">${t.emoji}</div>
+      <div class="topic-name">${t.name}</div>
+      <div class="topic-count">3 道題</div>
+    </div>
+    <div class="hint-box">
+      <div class="hint-icon">💡</div>
+      <div>${t.hint}</div>
+    </div>
+    ${t.questions.map((q, i) => {
+      const key = t.id + '_' + i;
+      const val = saved[key] || '';
+      const isDone = val.trim().length >= 15;
+      return `
+      <div class="q-card">
+        <div class="q-top">
+          <div class="q-num${isDone ? ' done' : ''}" id="num_${t.id}_${i}">${i + 1}</div>
+          <div class="q-text">${q}</div>
+        </div>
+        <textarea class="q-textarea"
+          id="ta_${key}"
+          placeholder="想一想，用自己的話寫出來。不用很完整，先把想法打出來就好。"
+          oninput="onType('${key}')"
+        >${val}</textarea>
+        <div class="q-footer">
+          <span class="char-count${isDone ? ' char-enough' : ''}" id="cc_${key}">
+            ${val.length} 字${isDone ? '　✓ 寫得夠了' : '　（建議 15 字以上）'}
+          </span>
+        </div>
+      </div>`;
+    }).join('')}
+  `;
+  mainEl.appendChild(section);
+});
+
+function onType(key) {
+  const ta = document.getElementById('ta_' + key);
+  const cc = document.getElementById('cc_' + key);
+  const val = ta.value;
+  const isDone = val.trim().length >= 15;
+  cc.textContent = val.length + ' 字' + (isDone ? '　✓ 寫得夠了' : '　（建議 15 字以上）');
+  cc.className = 'char-count' + (isDone ? ' char-enough' : '');
+
+  // Auto-save to localStorage
+  const saved = loadSaved();
+  saved[key] = val;
+  localStorage.setItem('interview_answers', JSON.stringify(saved));
+  updateProgress();
+}
+
+function saveAnswers() {
+  const saved = loadSaved();
+  let output = '元智機械系 面試練習答案\n';
+  output += '儲存時間：' + new Date().toLocaleString('zh-TW') + '\n';
+  output += '='.repeat(40) + '\n\n';
+
+  TOPICS.forEach(t => {
+    output += `【${t.emoji} ${t.name}】\n\n`;
+    t.questions.forEach((q, i) => {
+      const val = saved[t.id + '_' + i] || '（未作答）';
+      output += `Q${i + 1}. ${q}\n`;
+      output += `A：${val}\n\n`;
+    });
+    output += '-'.repeat(40) + '\n\n';
+  });
+
+  const blob = new Blob([output], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '面試練習答案_' + new Date().toLocaleDateString('zh-TW').replace(/\//g, '') + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+
+  // Toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
